@@ -1,0 +1,6 @@
+torch
+openai-whisper
+numpy
+soundfile
+deepgram-sdk
+python-dotenv

@@ -3,19 +3,37 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Environments
-.env
-.venv
-env/
+# Virtual Environment
 venv/
-ENV/
-env.bak/
-venv.bak/
+env/
+.venv/
 
-# Data
-sample_data/
-*.tar.gz
+# Environment Variables
+.env
 
-# IDE
+# Large Model Files (Critical for GitHub limit)
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.onnx
+
+# IDE Settings
 .vscode/
 .idea/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Specific Large Files
+ceef_model_epoch_1.pt
+ceef_model_epoch_2.pt
+ceef_model_epoch_3.pt
+ceef_model_epoch_4.pt
+ceef_model_epoch_4.pt
+ceef_model_epoch_5.pt
+
+# Compressed Datasets
+*.tar.gz
+*.gz
