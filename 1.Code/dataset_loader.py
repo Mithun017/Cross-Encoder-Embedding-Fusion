@@ -8,7 +8,11 @@ Correct LibriSpeech loader
 import os
 import tarfile
 import urllib.request
+import os
+import tarfile
+import urllib.request
 import glob
+import gzip
 from config import *
 
 LIBRI_URL = "https://www.openslr.org/resources/12/test-clean.tar.gz"
@@ -29,10 +33,27 @@ def prepare_dataset():
     # ---------------------------
     # Extract
     # ---------------------------
+    # ---------------------------
+    # Extract
+    # ---------------------------
     if not os.path.exists(extract_root):
         print("Extracting dataset...")
-        with tarfile.open(tar_path) as tar:
-            tar.extractall(DATA_DIR)
+        try:
+            with tarfile.open(tar_path) as tar:
+                tar.extractall(DATA_DIR)
+        except (tarfile.ReadError, EOFError, gzip.BadGzipFile) as e:
+            print(f"Error extracting file ({e}). The download might be incomplete.")
+            print("Deleting corrupt file and re-downloading...")
+            os.remove(tar_path)
+            
+            # Re-download
+            print("Downloading LibriSpeech test-clean (Retry)...")
+            urllib.request.urlretrieve(LIBRI_URL, tar_path)
+            
+            # Try extracting again
+            print("Extracting dataset (Retry)...")
+            with tarfile.open(tar_path) as tar:
+                tar.extractall(DATA_DIR)
 
     # ---------------------------
     # Build transcript index
