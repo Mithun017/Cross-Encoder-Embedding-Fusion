@@ -1,0 +1,64 @@
+=== CEEF TRAINING START ===
+Loading dataset...
+Initializing model on cuda...
+Training: fusion.attn.in_proj_weight
+Training: fusion.attn.in_proj_bias
+Training: fusion.attn.out_proj.weight
+Training: fusion.attn.out_proj.bias
+Training: fusion.ffn.0.weight
+Training: fusion.ffn.0.bias
+Training: fusion.ffn.2.weight
+Training: fusion.ffn.2.bias
+Training: fusion.projector.mlp.0.weight
+Training: fusion.projector.mlp.0.bias
+Training: fusion.projector.mlp.2.weight
+Training: fusion.projector.mlp.2.bias
+Training: fusion.projector.mlp.3.weight
+Training: fusion.projector.mlp.3.bias
+Training: fusion.gate.0.weight
+Training: fusion.gate.0.bias
+
+Epoch 1/5
+  Step 10, Loss: 4.6173
+  Step 20, Loss: 3.5099
+  Step 30, Loss: 4.2856
+  Step 40, Loss: 3.9430
+  Step 50, Loss: 4.4205
+Epoch 1 Average Loss: 4.2892
+Model saved.
+
+Epoch 2/5
+  Step 10, Loss: 3.8264
+  Step 20, Loss: 4.4362
+  Step 30, Loss: 3.9223
+  Step 40, Loss: 4.6511
+  Step 50, Loss: 3.8940
+Epoch 2 Average Loss: 4.0088
+Model saved.
+
+Epoch 3/5
+  Step 10, Loss: 3.5161
+  Step 20, Loss: 3.1843
+  Step 30, Loss: 3.8166
+  Step 40, Loss: 3.3277
+  Step 50, Loss: 3.6530
+Epoch 3 Average Loss: 3.9238
+Model saved.
+
+Epoch 4/5
+  Step 10, Loss: 3.6572
+  Step 20, Loss: 3.7256
+  Step 30, Loss: 4.0094
+  Step 40, Loss: 4.4105
+  Step 50, Loss: 4.3247
+Epoch 4 Average Loss: 3.8909
+Model saved.
+
+Epoch 5/5
+  Step 10, Loss: 3.4135
+  Step 20, Loss: 3.8028
+  Step 30, Loss: 3.8519
+  Step 40, Loss: 4.2938
+  Step 50, Loss: 4.6222
+Epoch 5 Average Loss: 3.8297
+Model saved.
