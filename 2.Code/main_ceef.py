@@ -28,11 +28,28 @@ def run_ceef_x(audio_path=AUDIO_PATH):
         hints = json.load(f)
 
     # Encode audio
-    # Load & preprocess audio using whisper.load_audio (handles resampling to 16k)
-    audio = whisper.load_audio(audio_path)
+    # === CUSTOM AUDIO LOADING (No FFmpeg required) ===
+    # 1. Load with soundfile
+    wav_np, sr = sf.read(audio_path)
     
-    # Pad or trim to 30s
-    audio = whisper.pad_or_trim(audio)
+    # 2. Convert to torch tensor
+    wav_tensor = torch.from_numpy(wav_np).float()
+    
+    # 3. Handle stereo (mix to mono)
+    if wav_tensor.ndim > 1:
+        wav_tensor = wav_tensor.mean(dim=1)
+        
+    # 4. Resample to 16000 Hz if needed
+    if sr != SAMPLE_RATE:
+        # Interpolate expects [Batch, Channels, Time]
+        wav_tensor = wav_tensor.view(1, 1, -1)
+        new_length = int(wav_tensor.shape[-1] * SAMPLE_RATE / sr)
+        wav_tensor = torch.nn.functional.interpolate(
+            wav_tensor, size=new_length, mode='linear', align_corners=False
+        )
+        wav_tensor = wav_tensor.view(-1)
+        
+    audio = whisper.pad_or_trim(wav_tensor)
 
     mel = whisper.log_mel_spectrogram(audio).unsqueeze(0).to(model.device)
 

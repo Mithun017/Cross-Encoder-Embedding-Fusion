@@ -32,7 +32,10 @@ def test_all_samples():
             print(f"RESULT: {decoded_text}\n")
             
         except Exception as e:
-            print(f"ERROR processing {audio_path}: {e}\n")
+            import traceback
+            print(f"ERROR processing {audio_path}: {e}")
+            print(traceback.format_exc())
+            print("\n")
 
 if __name__ == "__main__":
     test_all_samples()
