@@ -4,10 +4,14 @@ from dotenv import load_dotenv
 from deepgram import DeepgramClient
 from utils.hint_utils import extract_deepgram_hints
 
-load_dotenv()
+# Get the directory where this script is located
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-AUDIO_PATH = "Test_sample_audio/sample_4.wav"
-OUTPUT_PATH = "data/deepgram_hints.json"
+# Load .env from the script directory
+load_dotenv(os.path.join(BASE_DIR, ".env"))
+
+AUDIO_PATH = os.path.join(BASE_DIR, "Test_sample_audio", "sample_4.wav")
+OUTPUT_PATH = os.path.join(BASE_DIR, "data", "deepgram_hints.json")
 DEEPGRAM_API_KEY = os.getenv("DEEPGRAM_API_KEY")
 
 def run_deepgram(audio_path=AUDIO_PATH):

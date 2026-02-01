@@ -19,7 +19,8 @@ if not exist .env (
     echo.
     echo You must create a file named .env in this folder with your Deepgram API Key.
     echo Example content:
-    echo DEEPGRAM_API_KEY=your_key_here
+    echo DEEPGRAM_API_KEY=60c255b66aacf7ddd354ae9927957371b8eaf8a7
+
     echo.
     pause
     exit /b

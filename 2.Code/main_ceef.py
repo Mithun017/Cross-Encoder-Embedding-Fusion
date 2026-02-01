@@ -3,13 +3,17 @@ import torch
 import whisper
 import soundfile as sf
 import numpy as np
+import os
 
 from utils.hints_embedding import HintEmbeddingProjector
 
 from utils.time_bias import gaussian_time_bias
 
-AUDIO_PATH = "audio.wav"
-HINT_PATH = "data/deepgram_hints.json"
+# Get the directory where this script is located
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+AUDIO_PATH = os.path.join(BASE_DIR, "audio.wav")
+HINT_PATH = os.path.join(BASE_DIR, "data", "deepgram_hints.json")
 SAMPLE_RATE = 16000
 
 

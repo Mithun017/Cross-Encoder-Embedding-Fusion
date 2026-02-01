@@ -3,7 +3,9 @@ import glob
 from deepgram_hint import run_deepgram
 from main_ceef import run_ceef_x
 
-AUDIO_DIR = "Test_sample_audio"
+# Get the directory where this script is located
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+AUDIO_DIR = os.path.join(BASE_DIR, "Test_sample_audio")
 
 def test_all_samples():
     # Find all wav files
